@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Bryan — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Verbo “be”, pronomes, WH-questions e occupations</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Bryan &nbsp;•&nbsp;
+            <strong>Data:</strong> 03/02/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula com revisão de “be”, pronomes/possessivos, perguntas com WH e vocabulário essencial de profissões.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Começamos com um aquecimento em formato de jogo para trabalhar <strong>vocabulário</strong> e <strong>pronúncia</strong> (ex.: <em>calf</em>, <em>shave</em>, <em>lightning</em>, <em>sidewalk</em>, <em>tunnel</em>, <em>alien</em>, <em>cupboard</em>). Você já reduziu bastante os erros no jogo, o que mostra evolução na memorização e na escuta.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, retomamos o conteúdo da semana anterior: finalização do <strong>verbo “be”</strong> e revisão rápida de <strong>pronomes</strong> e <strong>possessivos</strong>
+              (ex.: <em>I → my</em>, <em>you → your</em>, <em>I am</em>). Em seguida, trabalhamos <strong>occupations</strong> (profissões) e o vocabulário mais essencial para conversas do dia a dia.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Fizemos um ponto importante de significado: <strong>accountant</strong> (contador), <strong>teller</strong> (caixa de banco) e <strong>cashier</strong> (caixa de supermercado).
+              Também vimos exemplos com <strong>its</strong> (posse para coisas/lugares), como em <em>Its buildings and its museums</em>, e conversamos sobre contexto (ex.: <em>garage</em> como oficina).
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Na parte de <strong>WH-questions</strong>, revisamos o uso de <em>what/where/when/what time/who/how</em>. O foco foi no <strong>how</strong> (especialmente em <em>How old...?</em>), porque ele costuma “parecer estranho” no começo.
+              Praticamos que idade em inglês usa o verbo <strong>be</strong>: <em>I am eighteen</em> (e não “I have eighteen”).
+            </p>
+            <p style="margin:0;">
+              Finalizamos com exercícios do livro, priorizando <strong>contrações</strong> quando possível (ex.: <em>I’m not sure</em>, <em>she’s</em>) e uma mini “entrevista” criando perguntas como <em>Where are you from?</em> e <em>How old are you?</em>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>How old...?</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) Quantos anos...?</em><br>
+                <small>How old are you?</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Teller</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) caixa de banco</em><br>
+                <small>He is a bank teller.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Occupations (profissões) praticadas</h3>
+            <ul>
+              <li><strong>accountant</strong> – contador(a)</li>
+              <li><strong>teller</strong> – caixa de banco</li>
+              <li><strong>cashier</strong> – caixa (supermercado/loja)</li>
+              <li><strong>doctor</strong> – médico(a)</li>
+              <li><strong>nurse</strong> – enfermeiro(a)</li>
+              <li><strong>lawyer</strong> – advogado(a)</li>
+              <li><strong>mechanic</strong> – mecânico(a)</li>
+              <li><strong>salesperson</strong> – vendedor(a)</li>
+              <li><strong>administrative assistant</strong> – assistente administrativo(a)</li>
+              <li><strong>tour guide</strong> – guia turístico(a)</li>
+              <li><strong>electrician</strong> – eletricista</li>
+              <li><strong>architect</strong> – arquiteto(a)</li>
+              <li><strong>bank manager</strong> – gerente de banco</li>
+              <li><strong>photographer</strong> – fotógrafo(a)</li>
+            </ul>
+
+            <h3>WH-questions (para que serve cada uma)</h3>
+            <ul>
+              <li><strong>What</strong> – o quê / qual<br>
+                Ex.: <em>What is her email address?</em>
+              </li>
+              <li><strong>Where</strong> – onde (lugar)<br>
+                Ex.: <em>Where are you from?</em>
+              </li>
+              <li><strong>When</strong> – quando (data/momento)<br>
+                Ex.: <em>When is the movie?</em>
+              </li>
+              <li><strong>What time</strong> – que horas (horário)<br>
+                Ex.: <em>What time is the movie?</em>
+              </li>
+              <li><strong>Who</strong> – quem (pessoa)<br>
+                Ex.: <em>Who is that?</em>
+              </li>
+              <li><strong>How</strong> – como / quão (forma, intensidade, condição)<br>
+                Ex.: <em>How is the weather today?</em> / <em>How old is he?</em>
+              </li>
+            </ul>
+
+            <h3>Vocabulário do aquecimento (jogo) e aula</h3>
+            <p style="margin:0 0 4px 0;color:var(--muted);font-size:0.9rem;">
+              Algumas palavras que apareceram durante o aquecimento e na conversa:
+            </p>
+            <ul>
+              <li><strong>rainbreaker</strong> – capa/jaqueta de chuva</li>
+              <li><strong>calf</strong> – bezerro (filhote de vaca)</li>
+              <li><strong>hair</strong> – cabelo</li>
+              <li><strong>thin / thick</strong> – fino(a) / grosso(a)</li>
+              <li><strong>fat</strong> – gordo(a) / gordura</li>
+              <li><strong>shave</strong> – fazer a barba / raspar</li>
+              <li><strong>lightning</strong> – relâmpago</li>
+              <li><strong>sidewalk</strong> – calçada</li>
+              <li><strong>tunnel</strong> – túnel</li>
+              <li><strong>alien</strong> – alienígena</li>
+              <li><strong>cupboard</strong> – armário (de cozinha)</li>
+              <li><strong>ride a horse</strong> – andar a cavalo</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>Any news?</li>
+              <li>No news today.</li>
+              <li>It’s raining.</li>
+              <li>What is her email address?</li>
+              <li>Where are you from?</li>
+              <li>How is the weather today?</li>
+              <li>How old are you?</li>
+              <li>I am eighteen.</li>
+              <li>I’m not sure. I think she’s about twenty-six.</li>
+              <li>What do you do? I’m a photographer.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Verbo “be” para idade</strong><br>
+                ❌ <em>I have eighteen.</em><br>
+                ✅ <em>I am eighteen.</em>
+              </li>
+              <li><strong>Como perguntar idade</strong><br>
+                ❌ <em>How is he?</em> (isso pergunta “como ele está?”)<br>
+                ✅ <em>How old is he?</em>
+              </li>
+              <li><strong>Estrutura com WH-question + verbo “be”</strong><br>
+                ❌ <em>What your sister occupation?</em><br>
+                ✅ <em>What is your sister’s occupation?</em> / <em>What does your sister do?</em>
+              </li>
+              <li><strong>Pronome x possessivo</strong><br>
+                ❌ <em>Her is a lawyer.</em><br>
+                ✅ <em>She is a lawyer.</em> (pronome sujeito)<br>
+                ✅ <em>Her office is nice.</em> (possessivo)
+              </li>
+              <li><strong>Uso de “it” para coisas/lugares</strong><br>
+                Para “office/escritório”, usamos <strong>it</strong>: <em>Where is her office? It’s downtown.</em>
+              </li>
+              <li><strong>Pronúncia e escolha de palavra</strong><br>
+                “More” não é <em>mas mais</em> na frase: ✅ <em>much</em> (quando é “muito”) vs. ✅ <em>more</em> (quando é “mais”).<br>
+                Ex.: <em>It’s much colder today.</em> / <em>It’s colder than yesterday (more).</em>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- ✅ FIM DA NOVA SEÇÃO -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <!-- Transcrição sem link (apenas botão) -->
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <!-- Vídeo da aula com o link que você mandou -->
+            <a
+              class="media-btn"
+              href="https://youtu.be/i6VL7d0UK2w"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">75%</span></td>
+                <td class="talk-time">~38 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Bryan</span></td>
+                <td><span class="talk-percent">25%</span></td>
+                <td class="talk-time">~12 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ===== FIM TABELA ===== -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler o pós-aula de <strong>2 a 3x na semana</strong>.</li>
+            </ul>
+            <p style="margin:6px 0 0 0;">
+              <!-- Botão de tarefa de casa com link do Babadum -->
+              <a
+                href="https://babadum.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn secondary"
+                style="padding:8px 12px;border-radius:8px;font-weight:700;"
+              >
+                🎮 Abrir tarefa de casa (Babadum)
+              </a>
+            </p>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
